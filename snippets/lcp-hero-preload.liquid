@@ -1,0 +1,27 @@
+{%- comment -%}
+  Shopify Mobile + Desktop Hero LCP Preload Snippet
+  Author: Muhammad Bilal Shakeel (Goofy Developer) — https://buildwithgoofy.com
+  Render inside <head> in layout/theme.liquid on template.name == 'index'.
+{%- endcomment -%}
+
+{%- if template.name == 'index' and desktop_hero != blank -%}
+  <link
+    rel="preload"
+    as="image"
+    href="{{ desktop_hero | image_url: width: 1600 }}"
+    imagesrcset="{{ desktop_hero | image_url: width: 800 }} 800w, {{ desktop_hero | image_url: width: 1200 }} 1200w, {{ desktop_hero | image_url: width: 1600 }} 1600w"
+    imagesizes="100vw"
+    media="(min-width: 750px)"
+    fetchpriority="high">
+{%- endif -%}
+
+{%- if template.name == 'index' and mobile_hero != blank -%}
+  <link
+    rel="preload"
+    as="image"
+    href="{{ mobile_hero | image_url: width: 900 }}"
+    imagesrcset="{{ mobile_hero | image_url: width: 480 }} 480w, {{ mobile_hero | image_url: width: 750 }} 750w, {{ mobile_hero | image_url: width: 900 }} 900w"
+    imagesizes="100vw"
+    media="(max-width: 749px)"
+    fetchpriority="high">
+{%- endif -%}
